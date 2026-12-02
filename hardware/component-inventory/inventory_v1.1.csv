@@ -1,0 +1,29 @@
+id,component,qty,role,status,verified,notes
+1,ESP32 DevKit 38 pin (classic ESP32),1,main controller + BLE,ready,USB driver yes; board not yet read via esptool,CP2102/CP210x USB-UART on COM5
+2,TT DC gear motor,4,traction (M1 front-left / M2 front-right / M3 rear-left / M4 rear-right),mounted,NO current/voltage measured,
+3,Wheel,4,traction,mounted,n/a,
+4,Two-level acrylic chassis,1,mechanics,assembled,n/a,
+5,Toshiba Heavy Duty R6 AA 1.5V (zinc-carbon NEW),4,motor supply candidate,NOT SUITABLE (high internal resistance),no,never charge; motor supply stays OFF
+6,4xAA battery holder (6 V nominal),1,motor supply,BLOCKED,no,no switch/fuse
+7,L293D DIP-16,1,motor driver (2 H-bridges),LIMITED (variant A only),datasheet only,600 mA/ch, ~2.6 V drop, needs 5 V VCC1
+8,MAX7219CNG,1,LED matrix driver - NOT a motor driver,unused,n/a,needs 5 V logic (VIH 3.5 V)
+9,HC-SR04,1,distance (fixed front),CONDITIONAL,no,ECHO needs 1k+2k divider; resistors not in inventory
+10,MPU6050 (GY-521),1,IMU (front centre),BLOCKED,no,header pins not soldered; no soldering iron
+11,ACS712 (presumed),1,current (behind batteries),BLOCKED,variant unknown,series in motor supply; output divider 10k/20k
+12,SG90,1,servo,optional/unused,no,HC-SR04 is fixed (not on servo)
+13,Breadboard 30 rows,1,logic wiring,in use,n/a,ESP32 + L293D
+14,Mini breadboard,1,MPU6050 / dividers,in use,n/a,
+15,Dupont M-M,set,breadboard-to-breadboard,available,n/a,
+16,Dupont M-F,set,breadboard-to-module,available,n/a,
+17,USB data cable,1,ESP32 programming,available,yes (driver installed),
+MISSING-1,Multimeter,1,MANDATORY,missing,,measure currents/voltages/resistors
+MISSING-2,Soldering iron + solder,1,MANDATORY for MPU6050,missing,,
+MISSING-3,Suitable motor driver (2x TB6612FNG or >=3A dual),1-2,MANDATORY for 4WD,missing,,L293D only for variant A
+MISSING-4,Motor battery (4-6xAA NiMH + holder or 2S Li-ion+BMS),1,MANDATORY,missing,,
+MISSING-5,Main power switch,1,MANDATORY,missing,,
+MISSING-6,Fuse + holder (e.g. 1A slow for variant A),1,MANDATORY,missing,,
+MISSING-7,Resistors 10k (x2 pull-down) 1k 2k 10k 20k,set,MANDATORY,missing,,
+MISSING-8,Capacitors 100nF ceramic (x6) + 220-470uF electrolytic (x2),set,RECOMMENDED,missing,,
+MISSING-9,Wire >=0.5mm2 + screw terminals,set,RECOMMENDED,missing,,
+MISSING-10,USB power bank 5V,1,RECOMMENDED,missing?,,
+MISSING-11,5V DC-DC buck >=1A,1,OPTIONAL,missing,,

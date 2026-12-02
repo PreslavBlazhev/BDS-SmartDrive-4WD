@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDS SmartDrive 4WD — Симулатор</title>
+<link rel="stylesheet" href="css/sim.css">
+</head>
+<body>
+<div class="sim-banner" role="status">СИМУЛАЦИЯ — всички данни са виртуални, няма свързан хардуер</div>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div>
+      <h1>BDS SmartDrive 4WD <small>Simulator</small></h1>
+      <p>Bulgaria Digital Services × Technical University of Varna</p>
+    </div>
+  </div>
+  <div class="link">
+    <span id="linkDot" class="dot off"></span><span id="linkText">Няма връзка</span>
+    <button id="btnConnect" class="btn primary">Свържи</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="panel world">
+    <div class="panel-head">
+      <h2>Изглед отгоре</h2>
+      <span class="hint">Клик = добави/махни препятствие · R = нулирай света</span>
+    </div>
+    <canvas id="world" width="900" height="585" aria-label="2D изглед на количката"></canvas>
+    <div class="legend">
+      <span><i class="sw car"></i>Количка (стрелка = напред)</span>
+      <span><i class="sw ray"></i>Ултразвуков лъч</span>
+      <span><i class="sw obs"></i>Препятствие</span>
+      <span><i class="sw trail"></i>Траектория</span>
+    </div>
+  </section>
+
+  <section class="panel control">
+    <div class="panel-head"><h2>Управление</h2><span id="stateChip" class="chip">—</span></div>
+    <div class="arm-row">
+      <button id="btnArm" class="btn ok">ARM</button>
+      <button id="btnDisarm" class="btn">DISARM</button>
+      <button id="btnStop" class="btn">STOP</button>
+      <button id="btnClear" class="btn warn">CLEAR FAULT</button>
+    </div>
+    <button id="btnEstop" class="estop" title="Интервал">АВАРИЙНО СПИРАНЕ</button>
+    <div class="sides">
+      <div class="side">
+        <h3>ЛЯВА СТРАНА</h3>
+        <button class="hold fwd" data-side="L" data-dir="1">▲ НАПРЕД <kbd>W</kbd></button>
+        <div class="bar"><div id="barL"></div></div>
+        <button class="hold rev" data-side="L" data-dir="-1">▼ НАЗАД <kbd>S</kbd></button>
+      </div>
+      <div class="side">
+        <h3>ДЯСНА СТРАНА</h3>
+        <button class="hold fwd" data-side="R" data-dir="1">▲ НАПРЕД <kbd>I</kbd></button>
+        <div class="bar"><div id="barR"></div></div>
+        <button class="hold rev" data-side="R" data-dir="-1">▼ НАЗАД <kbd>K</kbd></button>
+      </div>
+    </div>
+    <label class="slider">Скорост (команда): <b id="speedVal">70%</b>
+      <input id="speed" type="range" min="0" max="100" value="70">
+    </label>
+    <p class="hint">D-pad: стрелките на клавиатурата. Бутоните действат само докато са натиснати.</p>
+  </section>
+
+  <section class="panel telem">
+    <div class="panel-head"><h2>Телеметрия (декодирана от кадрите)</h2><span id="staleChip" class="chip">—</span></div>
+    <dl id="telemetry"></dl>
+  </section>
+
+  <section class="panel faults">
+    <div class="panel-head"><h2>Инжектиране на аварии</h2></div>
+    <label><input type="checkbox" id="fLink"> Загуба на BLE връзка (кадрите изчезват)</label>
+    <label><input type="checkbox" id="fFreeze"> „Замръзнало“ приложение (спира DRIVE, остава HEARTBEAT)</label>
+    <label><input type="checkbox" id="fSensor"> Отказ на ултразвуковия сензор</label>
+    <label><input type="checkbox" id="fNoise"> Шум в измерванията</label>
+    <label><input type="checkbox" id="fMotor"> Авария на моторния драйвер</label>
+    <label><input type="checkbox" id="fImu"> Отказ на MPU6050 (няма I2C комуникация)</label>
+    <label><input type="checkbox" id="fOverload"> Претоварване на моторите (×2.2 ток)</label>
+    <label><input type="checkbox" id="fLowV"> Ниско захранващо напрежение</label>
+    <label>Блокирал мотор: <select id="fStall"><option value="0">няма</option><option value="1">M1 преден ляв</option><option value="2">M2 преден десен</option><option value="3">M3 заден ляв</option><option value="4">M4 заден десен</option></select></label>
+    <label class="slider">Наклон roll: <b id="rollVal">0°</b><input id="fRoll" type="range" min="-90" max="90" value="0"></label>
+    <label class="slider">Наклон pitch: <b id="pitchVal">0°</b><input id="fPitch" type="range" min="-90" max="90" value="0"></label>
+    <div class="arm-row">
+      <label><input type="checkbox" id="fRollover"> Преобръщане</label>
+      <button id="btnImpact" class="btn small">Удар</button>
+    </div>
+    <div class="arm-row">
+      <button id="btnReboot" class="btn">Рестарт на ESP32</button>
+      <button id="btnBadFrame" class="btn">Изпрати невалиден кадър</button>
+    </div>
+    <h3>Настройки</h3>
+    <label><input type="checkbox" id="cObstacle"> Защита от препятствия</label>
+    <label><input type="checkbox" id="cImu" checked> Защита от наклон/преобръщане (MPU6050)</label>
+    <label><input type="checkbox" id="cCurrent"> Защита от свръхток (ACS712)</label>
+    <label class="slider">MAX_SPEED: <b id="maxVal">60%</b><input id="maxSpeed" type="range" min="10" max="100" value="60"></label>
+    <h3>Радар (серво + HC-SR04)</h3>
+    <div class="arm-row">
+      <button id="btnScan" class="btn">Start scan</button>
+      <button id="btnScanStop" class="btn">Stop scan</button>
+      <button id="btnCenter" class="btn">Център</button>
+    </div>
+    <canvas id="radar" width="320" height="170" aria-label="Радарна визуализация"></canvas>
+    <p class="hint">Радарът е груба визуализация на единични ултразвукови измервания — не е LiDAR.</p>
+  </section>
+
+  <section class="panel live">
+    <div class="panel-head"><h2>Live Data</h2><span class="chip warn">SIM</span></div>
+    <canvas id="attitude" width="320" height="150" aria-label="Наклон на автомобила"></canvas>
+    <dl id="livedata"></dl>
+  </section>
+
+  <section class="panel motors">
+    <div class="panel-head"><h2>4 мотора (симулиран ток)</h2></div>
+    <div id="motorGrid" class="motor-grid"></div>
+    <p class="hint">M1 преден ляв · M2 преден десен · M3 заден ляв · M4 заден десен. Изход = PWM %, не измерена скорост.</p>
+  </section>
+
+  <section class="panel dtcs">
+    <div class="panel-head"><h2>Диагностични кодове (DTC)</h2>
+      <span><button id="btnReadDtc" class="btn small">Прочети</button> <button id="btnClearDtc" class="btn small">Изчисти</button></span></div>
+    <ol id="dtcList" class="dtc-list"></ol>
+    <pre id="freeze" class="freeze">Изберете код, за да видите Freeze Frame.</pre>
+  </section>
+
+  <section class="panel log">
+    <div class="panel-head"><h2>Протоколен лог</h2><button id="btnClearLog" class="btn small">Изчисти</button></div>
+    <ol id="log"></ol>
+  </section>
+</main>
+
+<script src="js/protocol-defs.js"></script>
+<script src="js/codec.js"></script>
+<script src="js/virtual-device.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

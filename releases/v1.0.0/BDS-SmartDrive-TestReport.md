@@ -1,0 +1,208 @@
+# BDS SmartDrive 4WD — Тестов отчет
+
+Генериран: 2026-11-30 19:46 от `scripts/make_test_report.py`
+
+Статуси: **PASS**, **FAIL**, **BLOCKED** (липсва хардуер/компонент), **NOT RUN**, **N/A**.
+
+> Колоната „Физически“ се отнася до реална количка. Тест, преминал само в софтуер/симулация, **НЕ** се отчита като физически PASS. Към момента няма валидиран моторен драйвер и захранване.
+
+## Обобщение по набори
+
+| Набор | Общо | PASS | FAIL | NOT RUN |
+|---|---:|---:|---:|---:|
+| Firmware (C++ native, Unity) | 63 | 63 | 0 | 0 |
+| Simulator (JavaScript, node:test) | 14 | 14 | 0 | 0 |
+| Android (Kotlin, JUnit) | 24 | 24 | 0 | 0 |
+
+**Общо автоматични тестове: 101, PASS: 101, FAIL: 0**
+
+## Задължителни сценарии (раздел 21 от заданието)
+
+| # | Сценарий | Софтуер | Физически | Доказателство (автоматичен тест) |
+|---:|---|---|---|---|
+| 1 | Firmware boot без движение | PASS | NOT RUN | Firmware: `test_T01_boot_without_motion` PASS |
+| 2 | BLE connect без движение | PASS | NOT RUN | Firmware: `test_T02_ble_connect_without_motion` PASS<br>Android: `T02_T23_connectDoesNotArmAutomatically` PASS |
+| 3 | DRIVE без ARM се отхвърля | PASS | NOT RUN | Firmware: `test_T03_drive_without_arm_rejected` PASS<br>Simulator: `boot is DISARMED, DRIVE without ARM rejected` PASS<br>Android: `T03_noDriveSentWhileNotArmed` PASS |
+| 4 | ARM при валидно състояние | PASS | NOT RUN | Firmware: `test_T04_arm_in_valid_state` PASS<br>Firmware: `test_arm_requires_hello` PASS<br>Android: `T04_T09_armAndDriveForward` PASS |
+| 5 | Left forward | PASS | BLOCKED | Firmware: `test_T05_left_forward` PASS |
+| 6 | Left reverse | PASS | BLOCKED | Firmware: `test_T06_left_reverse` PASS |
+| 7 | Right forward | PASS | BLOCKED | Firmware: `test_T07_right_forward` PASS |
+| 8 | Right reverse | PASS | BLOCKED | Firmware: `test_T08_right_reverse` PASS |
+| 9 | Both forward | PASS | BLOCKED | Firmware: `test_T09_both_forward` PASS<br>Android: `T04_T09_armAndDriveForward` PASS |
+| 10 | Both reverse | PASS | BLOCKED | Firmware: `test_T10_both_reverse` PASS |
+| 11 | Left rotation | PASS | BLOCKED | Firmware: `test_T11_left_rotation` PASS<br>Simulator: `left rotation turns the car counter-clockwise on screen (heading decreases)` PASS |
+| 12 | Right rotation | PASS | BLOCKED | Firmware: `test_T12_right_rotation` PASS |
+| 13 | Independent left/right stop | PASS | BLOCKED | Firmware: `test_T13_independent_left_right_stop` PASS<br>Android: `releasingOneSideZeroesOnlyThatSide` PASS<br>Android: `sideStopSuppressesUntilRepressed` PASS |
+| 14 | Speed limiting | PASS | BLOCKED | Firmware: `test_T14_speed_limiting` PASS<br>Firmware: `test_max_speed_and_trim` PASS<br>Android: `speedIsClamped` PASS |
+| 15 | Acceleration ramp | PASS | BLOCKED | Firmware: `test_T15_acceleration_ramp` PASS<br>Firmware: `test_deceleration_rate` PASS |
+| 16 | Direction reversal | PASS | BLOCKED | Firmware: `test_T16_direction_reversal_is_safe` PASS |
+| 17 | Invalid command rejection | PASS | NOT RUN | Firmware: `test_T17_invalid_command_rejection_in_core` PASS<br>Firmware: `test_T17_T18_invalid_vectors_rejected` PASS<br>Simulator: `T17/T18 invalid vectors rejected with expected error` PASS<br>Android: `T17_T18_invalidVectorsRejected` PASS |
+| 18 | Protocol version mismatch | PASS | NOT RUN | Firmware: `test_T18_protocol_version_mismatch` PASS<br>Firmware: `test_T17_T18_invalid_vectors_rejected` PASS<br>Simulator: `T17/T18 invalid vectors rejected with expected error` PASS<br>Android: `T18_protocolMismatchBlocksArm` PASS |
+| 19 | Command watchdog | PASS | BLOCKED | Firmware: `test_T19_command_watchdog_stops_within_timeout_plus_loop` PASS<br>Firmware: `test_T19b_heartbeat_does_not_keep_motion_alive` PASS<br>Simulator: `T19 watchdog stops within 350 ms + loop period` PASS<br>Android: `T19_T36_staleTelemetryStopsDriveAndWatchdogStopsDevice` PASS |
+| 20 | BLE disconnect stop | PASS | BLOCKED | Firmware: `test_T20_ble_disconnect_stops_immediately` PASS<br>Simulator: `T20/T23 disconnect stops; reconnect does not resume` PASS<br>Android: `T20_linkLossDisarmsDevice` PASS |
+| 21 | Emergency stop | PASS | BLOCKED | Firmware: `test_T21_emergency_stop_bypasses_ramp` PASS<br>Simulator: `T21/T22 emergency stop is immediate and latched` PASS<br>Android: `T21_T22_emergencyStopLatches` PASS |
+| 22 | Emergency stop latch | PASS | NOT RUN | Firmware: `test_T22_emergency_stop_latch` PASS<br>Simulator: `T21/T22 emergency stop is immediate and latched` PASS<br>Android: `T21_T22_emergencyStopLatches` PASS |
+| 23 | Reconnect без автоматично движение | PASS | NOT RUN | Firmware: `test_T23_reconnect_without_automatic_motion` PASS<br>Simulator: `T20/T23 disconnect stops; reconnect does not resume` PASS<br>Android: `T02_T23_connectDoesNotArmAutomatically` PASS<br>Android: `T20_linkLossDisarmsDevice` PASS |
+| 24 | App background stop | PASS | BLOCKED | Firmware: `test_T24_stop_command_requires_neutral` PASS<br>Android: `T24_appBackgroundStopsAndStopsSendingDrive` PASS |
+| 25 | Pointer cancellation stop | PASS | NOT RUN | Android: `T25_pointerCancellationZeroesEverything` PASS<br>Android: `T25_pointerCancellationSendsStop` PASS |
+| 26 | Multi-touch control | PASS | NOT RUN | Android: `T26_multiTouchCombinations` PASS |
+| 27 | Sensor timeout | PASS | BLOCKED | Firmware: `test_T27_sensor_timeout` PASS |
+| 28 | Invalid sensor data | PASS | BLOCKED | Firmware: `test_T28_invalid_sensor_data` PASS<br>Firmware: `test_median_filter` PASS |
+| 29 | Obstacle protection | PASS | BLOCKED | Firmware: `test_T29_obstacle_protection` PASS<br>Firmware: `test_obstacle_blocks_when_sensor_not_forward` PASS<br>Simulator: `T29 obstacle protection blocks forward near a wall` PASS |
+| 30 | Configuration persistence | PASS | NOT RUN | Firmware: `test_T30_configuration_persistence` PASS |
+| 31 | Configuration rejection while armed | PASS | NOT RUN | Firmware: `test_T31_configuration_rejected_while_armed` PASS<br>Android: `T31_configRejectedLocallyWhileArmed` PASS |
+| 32 | Missing optional sensors | PASS | NOT RUN | Firmware: `test_T32_missing_optional_sensors` PASS<br>Firmware: `test_disabled_current_sensor_reports_disabled` PASS |
+| 33 | Safe hardware profile | PASS | NOT RUN | Firmware: `test_T33_safe_hardware_profile_never_touches_gpio` PASS |
+| 34 | Protocol encoding/decoding | PASS | N/A | Firmware: `test_crc8_check_value` PASS<br>Firmware: `test_T34_valid_vectors_roundtrip` PASS<br>Firmware: `test_all_messages_fit_min_att_payload` PASS<br>Simulator: `CRC-8 check value` PASS |
+| 35 | Sequence number rollover | PASS | N/A | Firmware: `test_stale_drive_sequence_rejected_and_rollover_accepted` PASS<br>Firmware: `test_T35_sequence_vectors` PASS<br>Simulator: `T35 sequence rollover vectors` PASS<br>Android: `T35_sequenceRollover` PASS |
+| 36 | Telemetry stale detection | PASS | NOT RUN | Firmware: `test_T36_telemetry_is_periodic` PASS<br>Android: `T19_T36_staleTelemetryStopsDriveAndWatchdogStopsDevice` PASS |
+| 37 | Demo mode separation | PASS | N/A | Simulator: `T37 demo data is flagged as simulated` PASS<br>Android: `T37_demoAndRealDataAreSeparated` PASS |
+| 38 | Firmware restart recovery | PASS | NOT RUN | Firmware: `test_T38_firmware_restart_recovery` PASS |
+| 39 | Motor driver unavailable | PASS | BLOCKED | Firmware: `test_T39_motor_driver_unavailable` PASS<br>Firmware: `test_driver_unavailable_when_pwm_setup_fails` PASS |
+| 40 | Invalid hardware configuration | PASS | NOT RUN | Firmware: `test_T40_invalid_hardware_configuration` PASS |
+
+## Допълнителни тестове според установените рискове
+
+| Риск | Софтуер | Тестове |
+|---|---|---|
+| HEARTBEAT не поддържа движение | PASS | `test_T19b_heartbeat_does_not_keep_motion_alive` |
+| Link timeout без кадри | PASS | `test_link_timeout_without_any_frames` |
+| E-STOP работи по всеки канал | PASS | `test_wrong_channel_rejected_but_estop_always_works` |
+| Остаряла (stale) DRIVE команда | PASS | `test_stale_drive_sequence_rejected_and_rollover_accepted` |
+| HELLO при ARM -> DISARM | PASS | `test_hello_while_armed_disarms` |
+| Радарно сканиране само при спряна количка | PASS | `test_radar_scan_only_when_stopped` |
+| Сензорът не гледа напред -> блокиране | PASS | `test_obstacle_blocks_when_sensor_not_forward` |
+| Драйвер-специфични безопасни състояния | PASS | `test_tb6612_boot_is_safe_and_directions`, `test_drv8833_pwm_on_inputs`, `test_l298n_enable_low_is_safe_state` |
+| 4-канален вариант (GroupedMotorDriver) | PASS | `test_grouped_four_channel_driver` |
+| Валидация на настройки (диапазон/комбинации) | PASS | `test_config_range_and_combination_validation` |
+| Симулирана авария на драйвера | PASS | `test_simulated_motor_fault`, `simulated motor fault -> FAULT, motors off` |
+| ACS712 математика и калибрация | PASS | `test_current_sensor_math_and_calibration` |
+| SG90 граници и импулси | PASS | `test_servo_limits_and_pulse` |
+| Конфликтни бутони на една страна | PASS | `conflictingButtonsOnOneSideAreSafeZero` |
+| D-pad | PASS | `dpad` |
+
+## Физически тестове (docs/14_HARDWARE_VALIDATION_BG.md)
+
+| Тест | Статус | Причина |
+|---|---|---|
+| Измерване на моторите (A1–A5) | NOT RUN | изисква мултиметър и потребителя |
+| Захранване (B1–B9) | BLOCKED | наличните батерии не са подходящи; DC адаптерът е непотвърден |
+| Драйвер (C1–C8) | BLOCKED | няма H-bridge драйвер |
+| Свързване (D1–D8) | NOT RUN | |
+| Функционални (E1–E11) | BLOCKED | няма драйвер |
+| BLE с реален телефон и ESP32 (esp32_safe) | NOT RUN | ESP32 не беше свързан към компютъра при build-а |
+| Инсталиране + стартиране на APK (емулатор Android 15) | PASS | Splash и „Свързване“ рендерирани; ръчна проверка |
+| Интерактивни UI проверки (Управление/Демо) на емулатор | BLOCKED | емулаторът замръзва (срив на виртуалния му Bluetooth) |
+
+## Всички автоматични тестове
+
+### Firmware (C++ native, Unity)
+
+- PASS — `test_T01_boot_without_motion`
+- PASS — `test_T02_ble_connect_without_motion`
+- PASS — `test_T03_drive_without_arm_rejected`
+- PASS — `test_T04_arm_in_valid_state`
+- PASS — `test_arm_requires_hello`
+- PASS — `test_T05_left_forward`
+- PASS — `test_T06_left_reverse`
+- PASS — `test_T07_right_forward`
+- PASS — `test_T08_right_reverse`
+- PASS — `test_T09_both_forward`
+- PASS — `test_T10_both_reverse`
+- PASS — `test_T11_left_rotation`
+- PASS — `test_T12_right_rotation`
+- PASS — `test_T13_independent_left_right_stop`
+- PASS — `test_T14_speed_limiting`
+- PASS — `test_T15_acceleration_ramp`
+- PASS — `test_T16_direction_reversal_is_safe`
+- PASS — `test_T17_invalid_command_rejection_in_core`
+- PASS — `test_T18_protocol_version_mismatch`
+- PASS — `test_wrong_channel_rejected_but_estop_always_works`
+- PASS — `test_T19_command_watchdog_stops_within_timeout_plus_loop`
+- PASS — `test_T19b_heartbeat_does_not_keep_motion_alive`
+- PASS — `test_link_timeout_without_any_frames`
+- PASS — `test_T20_ble_disconnect_stops_immediately`
+- PASS — `test_T21_emergency_stop_bypasses_ramp`
+- PASS — `test_T22_emergency_stop_latch`
+- PASS — `test_T23_reconnect_without_automatic_motion`
+- PASS — `test_T24_stop_command_requires_neutral`
+- PASS — `test_hello_while_armed_disarms`
+- PASS — `test_stale_drive_sequence_rejected_and_rollover_accepted`
+- PASS — `test_T27_sensor_timeout`
+- PASS — `test_T28_invalid_sensor_data`
+- PASS — `test_T29_obstacle_protection`
+- PASS — `test_obstacle_blocks_when_sensor_not_forward`
+- PASS — `test_T30_configuration_persistence`
+- PASS — `test_T31_configuration_rejected_while_armed`
+- PASS — `test_config_range_and_combination_validation`
+- PASS — `test_T32_missing_optional_sensors`
+- PASS — `test_T33_safe_hardware_profile_never_touches_gpio`
+- PASS — `test_T36_telemetry_is_periodic`
+- PASS — `test_T38_firmware_restart_recovery`
+- PASS — `test_T39_motor_driver_unavailable`
+- PASS — `test_T40_invalid_hardware_configuration`
+- PASS — `test_simulated_motor_fault`
+- PASS — `test_radar_scan_only_when_stopped`
+- PASS — `test_tb6612_boot_is_safe_and_directions`
+- PASS — `test_drv8833_pwm_on_inputs`
+- PASS — `test_l298n_enable_low_is_safe_state`
+- PASS — `test_driver_unavailable_when_pwm_setup_fails`
+- PASS — `test_max_speed_and_trim`
+- PASS — `test_min_effective_speed`
+- PASS — `test_inversion_applied_to_driver_only`
+- PASS — `test_deceleration_rate`
+- PASS — `test_current_sensor_math_and_calibration`
+- PASS — `test_disabled_current_sensor_reports_disabled`
+- PASS — `test_servo_limits_and_pulse`
+- PASS — `test_grouped_four_channel_driver`
+- PASS — `test_median_filter`
+- PASS — `test_crc8_check_value`
+- PASS — `test_T34_valid_vectors_roundtrip`
+- PASS — `test_T17_T18_invalid_vectors_rejected`
+- PASS — `test_T35_sequence_vectors`
+- PASS — `test_all_messages_fit_min_att_payload`
+
+### Simulator (JavaScript, node:test)
+
+- PASS — `CRC-8 check value`
+- PASS — `T34 valid vectors: encode == hex, decode == fields`
+- PASS — `T17/T18 invalid vectors rejected with expected error`
+- PASS — `T35 sequence rollover vectors`
+- PASS — `boot is DISARMED, DRIVE without ARM rejected`
+- PASS — `left rotation turns the car counter-clockwise on screen (heading decreases)`
+- PASS — `T19 watchdog stops within 350 ms + loop period`
+- PASS — `T21/T22 emergency stop is immediate and latched`
+- PASS — `T20/T23 disconnect stops; reconnect does not resume`
+- PASS — `simulated link loss -> watchdog`
+- PASS — `T29 obstacle protection blocks forward near a wall`
+- PASS — `T37 demo data is flagged as simulated`
+- PASS — `simulated motor fault -> FAULT, motors off`
+- PASS — `radar scan produces points while stopped`
+
+### Android (Kotlin, JUnit)
+
+- PASS — `speedIsClamped`
+- PASS — `conflictingButtonsOnOneSideAreSafeZero`
+- PASS — `releasingOneSideZeroesOnlyThatSide`
+- PASS — `T26_multiTouchCombinations`
+- PASS — `sideStopSuppressesUntilRepressed`
+- PASS — `dpad`
+- PASS — `T25_pointerCancellationZeroesEverything`
+- PASS — `T37_demoAndRealDataAreSeparated`
+- PASS — `T25_pointerCancellationSendsStop`
+- PASS — `T03_noDriveSentWhileNotArmed`
+- PASS — `T18_protocolMismatchBlocksArm`
+- PASS — `T02_T23_connectDoesNotArmAutomatically`
+- PASS — `T24_appBackgroundStopsAndStopsSendingDrive`
+- PASS — `T04_T09_armAndDriveForward`
+- PASS — `T19_T36_staleTelemetryStopsDriveAndWatchdogStopsDevice`
+- PASS — `T20_linkLossDisarmsDevice`
+- PASS — `T21_T22_emergencyStopLatches`
+- PASS — `T31_configRejectedLocallyWhileArmed`
+- PASS — `crcCheckValue`
+- PASS — `criticalCommandsFitMinimumAttPayload`
+- PASS — `T17_T18_invalidVectorsRejected`
+- PASS — `T35_sequenceRollover`
+- PASS — `T34_validVectorsEncodeAndDecode`
+- PASS — `driveRoutesToDriveCharacteristic`
+

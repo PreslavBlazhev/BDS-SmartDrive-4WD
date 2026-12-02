@@ -1,0 +1,38 @@
+id,component,quantity,role,status,verified_parameters,notes
+1,ESP32 DevKit (classic ESP32-WROOM-32 38 pin),1,main controller + BLE,in use,no,check USB-UART chip (CP210x/CH340)
+2,Arduino UNO R3 (ATmega328P),1,not required,spare,n/a,
+3,Acrylic 4WD chassis,1,mechanics,in use,n/a,
+4,TT DC gear motor (yellow 2 wires),4,traction,in use,NO - voltage/current/stall unmeasured,measure per docs/14 section A
+5,Rubber wheel,4,traction,in use,n/a,
+6,4xAA battery holder,1,motor supply,conditional,n/a,use only with suitable cells
+7,Toshiba Heavy Duty AA 1.5V (zinc-carbon),4,NOT suitable for motors,do not use for motors,n/a,non-rechargeable - never charge
+8,Breadboard (standard),1,logic signals only,in use,n/a,no motor current
+9,Mini breadboard,1,voltage dividers,in use,n/a,
+10,Dupont jumper wires,many,logic signals only,in use,n/a,no motor current
+11,Arduino Prototype Shield V5,1,not a motor driver,unused,n/a,
+12,ULN2003AN driver board,1,stepper driver - NOT an H-bridge,unused for DC motors,n/a,
+13,Relay module JQC3F-05VDC-C 1ch,1,optional extra power cut-off,optional,no,cannot control direction/speed
+14,HC-SR04 ultrasonic,1,distance,optional,no,ECHO needs 5V->3.3V divider
+15,ACS712 current sensor (variant unknown),1,current,optional,NO - read chip marking,series only; not overcurrent protection
+16,SG90 micro servo,1,rotate HC-SR04,optional,no,separate 5V supply
+17,LCD display,1,future,unused,no,
+18,LED matrix 8x8,1,future,unused,no,
+19,DC barrel jack adapter,1,BLOCKED,do not use,NO - label/polarity unknown,
+20,Passive components kit,1,dividers/pull-downs/caps,in use,NO - verify with multimeter,
+M1,Motor driver H-bridge (TB6612FNG/DRV8833/>=3A 2ch),1-2,MANDATORY,missing,,select after motor current measurement
+M2,Motor battery (e.g. 4xAA NiMH),1,MANDATORY,missing,,
+M3,Power switch,1,MANDATORY,missing,,
+M4,Fuse + holder,1,MANDATORY,missing,,value after measurement
+M5,Multimeter,1,MANDATORY,missing?,,
+M6,10k resistor (STBY/EN pull-down),1,MANDATORY,from kit,,verify value
+M7,Motor wiring >=0.5mm2 + terminals,set,MANDATORY,missing,,
+R1,USB power bank 5V,1,recommended,missing?,,ESP32 supply
+R2,5V buck converter >=1A,1,recommended,missing,,SG90 / ESP32
+R3,100nF ceramic capacitors,4-8,recommended,from kit?,,motor noise
+R4,100-470uF electrolytic capacitor,1-2,recommended,from kit?,,driver VM
+R5,1k + 2k resistors,1 set,recommended (HC-SR04),from kit?,,
+R6,10k + 20k resistors,1 set,recommended (ACS712),from kit?,,
+O1,Second 2ch driver,1,optional (4-channel variant),,,
+O2,Logic level shifter,1,optional,,,
+O3,Battery voltage divider,1,optional,,,
+O4,Wheel encoders,2-4,optional,,,

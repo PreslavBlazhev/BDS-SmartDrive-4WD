@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BdsSmartDrive" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/bds_background</item>
+        <item name="android:statusBarColor">@color/bds_background</item>
+        <item name="android:navigationBarColor">@color/bds_background</item>
+        <item name="colorPrimary">@color/bds_primary</item>
+        <item name="colorAccent">@color/bds_accent</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+# Android
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/keystore.properties
+*.jks
+*.keystore
+# Releases (генерирани)
+releases/logs/
+releases/firmware/
+releases/BDS-SmartDrive-Documentation/
+*.apk
+*.bin
+# Разни
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
